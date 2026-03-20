@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap');
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  --blue-deep: #0A2463;
+  --blue-mid:  #1E5FA6;
+  --blue-sky:  #3D9BE9;
+  --rain:      #64B5F6;
+  --alert-red: #E53935;
+  --alert-org: #FB8C00;
+  --alert-grn: #43A047;
+  --bg:        #F0F6FF;
+  --card:      #FFFFFF;
+  --text:      #0D1B2A;
+  --muted:     #5C7A9B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+@keyframes raindrop {
+  0%   { transform: translateY(-20px) scaleY(0.5); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(100vh) scaleY(1.2); opacity: 0; }
+}
+
+.drop {
+  position: fixed;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(61,155,233,0.45));
+  animation: raindrop linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.slide-up   { animation: slide-up 0.4s ease both; }
+.slide-up-1 { animation: slide-up 0.4s 0.10s ease both; }
+.slide-up-2 { animation: slide-up 0.4s 0.20s ease both; }
+.slide-up-3 { animation: slide-up 0.4s 0.30s ease both; }
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(10,36,99,0.08), 0 1px 3px rgba(10,36,99,0.05);
+}
+
+.leaflet-container { border-radius: 16px; }
